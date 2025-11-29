@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/moex
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate.ddl-auto: update
+    show-sql: true
+  security:
+    ignored: /**
+  web:
+    resources:
+      add-mappings: true
+
+server:
+  port: 8085
+moex:
+  url:
+    base: https://apim.moex.com/
+    futoi: iss/analyticalproducts/futoi/securities
+  apiKey: ${MOEX_API_KEY}
+
+telegram:
+  bot:
+    name: HamsterAlert
+    token: ${TELEGRAM_BOT_TOKEN}
+
+logging:
+  level:
+    org:
+      springframework:
+        scheduling: DEBUG
