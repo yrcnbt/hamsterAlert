@@ -2,6 +2,7 @@ package com.example.hamsteralert.repository;
 
 import com.example.hamsteralert.model.Clgroup;
 import com.example.hamsteralert.model.Futoi;
+import com.example.hamsteralert.model.Ticker;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
@@ -18,7 +19,14 @@ public interface FutoiRepository extends JpaRepository<Futoi, String> {
 
     @Query(value = """
     select * from futoi where clgroup = :clgroup and ticker = :ticker
-    and systime >= now() - CAST(:intervalue AS INTERVAL) order by systime limit 1
+    order by systime desc limit :limit
     """, nativeQuery = true)
-    Futoi findByClgroupAndTickerAndTimeInterval(String clgroup, String ticker, String intervalue);
+    List<Futoi> findByClgroupAndTickerAndTimeInterval(String clgroup, String ticker, Long limit);
+
+    @Query(value = """
+    select distinct ticker from futoi where subscription = true
+    """, nativeQuery = true)
+    List<Ticker> selectAllTickers();
+
+
 }

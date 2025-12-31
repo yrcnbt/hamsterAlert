@@ -1,7 +1,7 @@
 package com.example.hamsteralert.service;
 
 import com.example.hamsteralert.repository.UserRepository;
-import io.github.natanimn.telebof.types.updates.Message;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

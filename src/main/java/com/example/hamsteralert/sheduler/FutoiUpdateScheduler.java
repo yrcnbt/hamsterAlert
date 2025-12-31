@@ -14,9 +14,10 @@ public class FutoiUpdateScheduler {
 
     private final FutoiProcessorService futoiProcessorService;
 
-    @Scheduled(cron = "*/30 * * * * *")
+    @Scheduled(cron = "${scheduler.cron.updateFutoi}")
     public void updateFutoi() {
         log.info("Шедулер обновления инфы по тикерам начал работать");
         futoiProcessorService.futoiExchangeAndSave();
+        futoiProcessorService.checkSubscriptionAlert();
     }
 }

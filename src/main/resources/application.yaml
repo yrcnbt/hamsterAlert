@@ -11,9 +11,18 @@ spring:
   web:
     resources:
       add-mappings: true
+redis:
+  ttl: 30
+
+scheduler:
+  cron:
+    updateFutoi: ${FUTOI_UPDATE_CRON:0 */5 * * * *}
 
 server:
   port: 8085
+  address: 0.0.0.0
+management.endpoints.web.exposure.include: health,info,metrics
+management.endpoint.health.show-details: always
 moex:
   url:
     base: https://apim.moex.com/
