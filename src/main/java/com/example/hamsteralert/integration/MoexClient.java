@@ -1,6 +1,7 @@
 package com.example.hamsteralert.integration;
 
 import com.example.hamsteralert.dto.FutoiResponseDto;
+import com.example.hamsteralert.model.Ticker;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,9 +24,9 @@ public class MoexClient {
     @Value("${moex.apiKey}")
     private String apiKey;
 
-    public Mono<FutoiResponseDto> getFutoiInfoForOneTicket(String ticket) {
+    public Mono<FutoiResponseDto> getFutoiInfoForOneTicket(Ticker ticker) {
         return moexWebClient.get()
-                .uri(futoiUrl + "/" + ticket + ".json?date=" + LocalDate.now())
+                .uri(futoiUrl + "/" + ticker.name() + ".json?date=" + LocalDate.now())
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .retrieve()

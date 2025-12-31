@@ -34,7 +34,8 @@ public class Futoi {
     private LocalTime tradetime;
 
     @Column(name = "ticker")
-    private String ticker;
+    @Enumerated(EnumType.STRING)
+    private Ticker ticker;
 
     @Column(name = "clgroup")
     @Enumerated(EnumType.STRING)
@@ -57,4 +58,7 @@ public class Futoi {
     
     @Column(name = "systime")
     private LocalDateTime systime;
+
+    @Column(name = "subscription")
+    private Boolean subscription;
 }

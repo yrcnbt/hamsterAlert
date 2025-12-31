@@ -4,7 +4,6 @@ import com.example.hamsteralert.model.User;
 import com.example.hamsteralert.repository.UserRepository;
 import io.github.natanimn.telebof.types.updates.Message;
 import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -28,6 +27,7 @@ public class RegistrationUserService {
 
     private Long newUser(Message message) {
         User user = User.builder()
+                .id(message.from.id)
                 .chatId(message.chat.id)
                 .firstName(message.chat.first_name)
                 .lastName(message.chat.last_name)
